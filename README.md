@@ -1,6 +1,5 @@
-# 🚀 Theme Codemod Scripts
+# 🚀 HRMS theme Script
 
-This project contains a set of local codemod scripts to help automate the refactoring of JSX components from an old theme to a new one.
 
 It works by reading a single file (`input.tsx`), applying a series of transformations (either regex-based or AST-based), and writing the result to a new file (`output.tsx`).
 
