@@ -1,44 +1,102 @@
-# 🚀 HRMS theme Script
+# 🚀 HRMS Theme Conversion Script
 
+A lightweight tool that helps convert existing React/TypeScript components into the new HRMS theme by applying automated transformations. It processes your component using regex or AST-based rules and generates a theme-ready output file.
 
-It works by reading a single file (`input.tsx`), applying a series of transformations (either regex-based or AST-based), and writing the result to a new file (`output.tsx`).
+---
 
-## ⚙️ Core Workflow
+## 🔁 How It Works
 
-This tool is designed for a simple, manual, file-by-file conversion process.
+The script follows a simple one-file conversion workflow:
 
-1.  **Paste Code:** Open the `input.tsx` file. Delete its contents and paste in the **entire** source code of the component you want to convert.
-2.  **Run Script:** In your terminal, run the correct script for the type of component you are converting (see below).
-3.  **Copy Result:** Open the `output.tsx` file. The converted code will be here, formatted by Prettier.
-4.  **Paste & Verify:** Copy the code from `output.tsx` and paste it back into its original file in your main project. **Manually review the changes** and fix any `TODO` comments or other issues the script couldn't handle automatically.
+1. **Paste Code**  
+   Open `input.tsx`, delete everything, and paste the **entire component** you want to convert.
+
+2. **Run Script**  
+   Use the appropriate script depending on whether you're converting a table/list page or a form/action page.
+
+3. **Copy Result**  
+   Open `output.tsx` — the transformed, Prettier‑formatted code will be there.
+
+4. **Paste & Verify**  
+   Replace the original file in your project with the converted output.  
+   Manually review the changes and fix:
+   - TODO comments
+   - Missing imports
+   - TypeScript errors
+   - Layout mismatches
+
+---
 
 ## 🛠️ Available Scripts
 
-Choose the script that matches the component you are converting.
+Choose the script based on the type of component:
 
-### 1. For Table / List / Detail Pages
+---
 
-Use this script for components that are primarily for **displaying data in tables** or detailed lists.
+### 1. Table / List / Detail Pages
+
+For components that mainly display **tables, lists, or read-only details**.
 
 ```bash
 npm run table
+```
 
-This script (`table/convert.mjs`) runs a series of regex replacements to update class names and structure for the new theme's table layout.
+Uses **regex transformations** (`table/convert.mjs`) to update class names, layouts, and basic structural patterns.
 
-### 2. For Form / Action Pages
+---
 
-Use this script for components that are primarily **forms** (e.g., create modals, edit pages, settings forms).
+### 2. Form / Action Pages
+
+For components that include **forms**, create/edit modals, and other input-heavy UI.
 
 ```bash
 npm run form
+```
 
+Uses **Babel-based AST transforms** (`form/convert.mjs`) for deeper, safer structural modifications.
 
-This script (`form/convert.mjs`) uses Babel and AST (Abstract Syntax Tree) to perform more complex structural changes to form elements.
+---
 
 ## 📦 Setup
 
-You only need to do this once.
+Install everything once:
 
 ```bash
-# Install all dependencies
-npm install# hrms-script
+npm install
+```
+
+---
+
+## 🔍 Best Practices
+
+- Convert **one file at a time**.
+- Commit before running conversion for easy diffs.
+- After converting, run:
+
+```bash
+npm run build
+```
+
+- Search for leftover TODOs:
+
+```bash
+rg "TODO"
+```
+
+- Verify layout visually in the app.
+- Clean up unused imports.
+
+---
+
+## 🧩 Extending the Scripts
+
+You can add transformation rules here:
+
+- **Regex:** `table/convert.mjs`
+- **AST:** `form/convert.mjs`
+
+---
+
+## 📜 License
+
+This script is part of the internal HRMS tooling. Use within your project as needed.
